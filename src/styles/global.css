@@ -486,3 +486,16 @@ a {
   border-color: var(--wine);
   color: #fff8ee;
 }
+
+.store-section-block + .store-section-block {
+  margin-top: 42px;
+}
+
+.store-section-head {
+  margin-bottom: 18px;
+}
+
+.store-section-head h3 {
+  margin: 0 0 8px;
+  font-size: 1.5rem;
+}
