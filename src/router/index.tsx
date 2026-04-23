@@ -10,6 +10,7 @@ import AdminLoginPage from '../pages/admin/AdminLoginPage';
 import AdminDashboardPage from '../pages/admin/AdminDashboardPage';
 import AdminVideosPage from '../pages/admin/AdminVideosPage';
 import AdminScenePostsPage from '../pages/admin/AdminScenePostsPage';
+import AdminPhotosPage from '../pages/admin/AdminPhotosPage';
 
 export const router = createBrowserRouter([
   {
@@ -31,6 +32,7 @@ export const router = createBrowserRouter([
       { path: 'login', element: <AdminLoginPage /> },
       { path: 'videos', element: <AdminVideosPage /> },
       { path: 'scene-posts', element: <AdminScenePostsPage /> },
+      { path: 'photos', element: <AdminPhotosPage /> },
     ],
   },
 ]);
