@@ -11,6 +11,7 @@ import AdminDashboardPage from '../pages/admin/AdminDashboardPage';
 import AdminVideosPage from '../pages/admin/AdminVideosPage';
 import AdminScenePostsPage from '../pages/admin/AdminScenePostsPage';
 import AdminPhotosPage from '../pages/admin/AdminPhotosPage';
+import AdminProductsPage from '../pages/admin/AdminProductsPage';
 
 export const router = createBrowserRouter([
   {
@@ -33,6 +34,7 @@ export const router = createBrowserRouter([
       { path: 'videos', element: <AdminVideosPage /> },
       { path: 'scene-posts', element: <AdminScenePostsPage /> },
       { path: 'photos', element: <AdminPhotosPage /> },
+      { path: 'products', element: <AdminProductsPage /> },
     ],
   },
 ]);
