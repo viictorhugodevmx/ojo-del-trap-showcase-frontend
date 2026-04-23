@@ -4,7 +4,7 @@ const AdminLayout = () => {
   return (
     <div className="admin-shell">
       <aside className="admin-sidebar">
-        <h2>Admin</h2>
+        <h2 className="admin-logo">OJO ADMIN</h2>
 
         <nav className="admin-nav">
           <NavLink to="/admin">Dashboard</NavLink>
