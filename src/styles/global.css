@@ -96,8 +96,18 @@ a {
 
 .admin-shell {
   display: grid;
-  grid-template-columns: 260px 1fr;
+  grid-template-columns: 240px minmax(0, 1fr);
   min-height: 100vh;
+}
+
+.admin-sidebar,
+.admin-content,
+.admin-form-card,
+.admin-info-card,
+.admin-manager-grid,
+.admin-form-row,
+.field {
+  min-width: 0;
 }
 
 .admin-sidebar {
@@ -151,6 +161,7 @@ a {
   border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: 24px;
+  overflow: hidden;
 }
 
 .admin-form-card {
@@ -168,6 +179,12 @@ a {
 .field span {
   font-size: 0.95rem;
   font-weight: 600;
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  max-width: 100%;
 }
 
 .field input {
@@ -239,5 +256,115 @@ a {
 
   .admin-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+.admin-manager-page {
+  max-width: 1200px;
+}
+
+.admin-manager-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.admin-form-stack {
+  display: grid;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.admin-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.field textarea {
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  padding: 12px 14px;
+  font: inherit;
+  background: #fffdf8;
+  resize: vertical;
+}
+
+.field textarea:focus {
+  outline: none;
+  border-color: var(--wine);
+}
+
+.checkbox-field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+}
+
+.form-success {
+  margin: 0;
+  color: #21613c;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.admin-list {
+  display: grid;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.admin-list-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  text-align: left;
+  border: 1px solid var(--line);
+  background: rgba(255, 253, 248, 0.88);
+  border-radius: 16px;
+  padding: 14px 16px;
+  cursor: pointer;
+}
+
+.admin-list-item:hover {
+  border-color: var(--wine);
+}
+
+.admin-list-item strong {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.admin-list-item p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.admin-list-meta {
+  display: grid;
+  gap: 6px;
+  text-align: right;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+@media (max-width: 980px) {
+  .admin-manager-grid,
+  .admin-form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-list-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .admin-list-meta {
+    text-align: left;
   }
 }

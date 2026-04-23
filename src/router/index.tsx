@@ -8,6 +8,7 @@ import StorePage from '../pages/public/StorePage';
 import ContactPage from '../pages/public/ContactPage';
 import AdminLoginPage from '../pages/admin/AdminLoginPage';
 import AdminDashboardPage from '../pages/admin/AdminDashboardPage';
+import AdminVideosPage from '../pages/admin/AdminVideosPage';
 
 export const router = createBrowserRouter([
   {
@@ -27,6 +28,7 @@ export const router = createBrowserRouter([
     children: [
       { index: true, element: <AdminDashboardPage /> },
       { path: 'login', element: <AdminLoginPage /> },
+      { path: 'videos', element: <AdminVideosPage /> },
     ],
   },
 ]);
