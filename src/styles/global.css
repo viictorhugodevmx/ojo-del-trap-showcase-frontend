@@ -368,3 +368,19 @@ a {
     text-align: left;
   }
 }
+
+.field select {
+  width: 100%;
+  max-width: 100%;
+  min-height: 48px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  padding: 0 14px;
+  font: inherit;
+  background: #fffdf8;
+}
+
+.field select:focus {
+  outline: none;
+  border-color: var(--wine);
+}

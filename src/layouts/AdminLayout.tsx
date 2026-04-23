@@ -9,6 +9,7 @@ const AdminLayout = () => {
         <nav className="admin-nav">
           <NavLink to="/admin">Dashboard</NavLink>
           <NavLink to="/admin/videos">Videos</NavLink>
+          <NavLink to="/admin/scene-posts">Scene Posts</NavLink>
           <NavLink to="/admin/login">Login</NavLink>
         </nav>
       </aside>
