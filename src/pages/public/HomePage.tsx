@@ -17,6 +17,7 @@ import {
   type PublicProductItem,
 } from '../../features/products/product.public.service';
 import './HomePage.css';
+import VideoModal from '../../components/common/VideoModal';
 
 const HomePage = () => {
   const [videos, setVideos] = useState<PublicVideoItem[]>([]);
@@ -25,6 +26,7 @@ const HomePage = () => {
   const [products, setProducts] = useState<PublicProductItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [errorMessage, setErrorMessage] = useState('');
+  const [selectedVideo, setSelectedVideo] = useState<PublicVideoItem | null>(null);
 
   useEffect(() => {
     const loadHomeData = async () => {
@@ -103,6 +105,7 @@ const HomePage = () => {
 
         <div className="home-hero__panel">
           <div className="home-hero__panel-label">Creative archive</div>
+
           <div className="home-hero__panel-box">
             {previewVideos[0]?.thumbnailUrl ? (
               <img src={previewVideos[0].thumbnailUrl} alt={previewVideos[0].title} />
@@ -110,6 +113,28 @@ const HomePage = () => {
               <div className="home-placeholder">Preview principal</div>
             )}
           </div>
+
+          {previewVideos[0] ? (
+            <div className="home-hero__panel-copy">
+              <span className="public-chip">{previewVideos[0].category}</span>
+              <h3>{previewVideos[0].title}</h3>
+              <p>{previewVideos[0].description || 'Sin descripción disponible.'}</p>
+
+              <div className="home-card__links">
+                <button
+                  className="primary-btn"
+                  type="button"
+                  onClick={() => setSelectedVideo(previewVideos[0])}
+                >
+                  Abrir visual
+                </button>
+
+                <Link className="secondary-btn" to="/videos">
+                  Ver catálogo
+                </Link>
+              </div>
+            </div>
+          ) : null}
         </div>
       </section>
 
@@ -150,14 +175,13 @@ const HomePage = () => {
                       <p>{video.description || 'Sin descripción disponible.'}</p>
 
                       <div className="home-card__links">
-                        <a
+                        <button
                           className="secondary-btn"
-                          href={video.embedUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
+                          type="button"
+                          onClick={() => setSelectedVideo(video)}
                         >
                           Ver visual
-                        </a>
+                        </button>
                         <Link className="secondary-btn" to="/videos">
                           Ir a catálogo
                         </Link>
@@ -296,6 +320,14 @@ const HomePage = () => {
           </section>
         </>
       ) : null}
+
+      <VideoModal
+        isOpen={Boolean(selectedVideo)}
+        title={selectedVideo?.title || ''}
+        description={selectedVideo?.description || ''}
+        embedUrl={selectedVideo?.embedUrl || ''}
+        onClose={() => setSelectedVideo(null)}
+      />
     </div>
   );
 };

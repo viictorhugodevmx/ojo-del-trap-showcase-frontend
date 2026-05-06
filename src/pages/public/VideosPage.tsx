@@ -3,11 +3,13 @@ import {
   getPublicVideosRequest,
   type PublicVideoItem,
 } from '../../features/videos/video.public.service';
+import VideoModal from '../../components/common/VideoModal';
 
 const VideosPage = () => {
   const [videos, setVideos] = useState<PublicVideoItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [errorMessage, setErrorMessage] = useState('');
+  const [selectedVideo, setSelectedVideo] = useState<PublicVideoItem | null>(null);
 
   const sortedVideos = useMemo(() => {
     return [...videos].sort((a, b) => a.order - b.order);
@@ -73,19 +75,26 @@ const VideosPage = () => {
                   </div>
                 ) : null}
 
-                <a
+                <button
                   className="secondary-btn"
-                  href={video.embedUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  type="button"
+                  onClick={() => setSelectedVideo(video)}
                 >
                   Ver visual
-                </a>
+                </button>
               </div>
             </article>
           ))}
         </div>
       )}
+
+      <VideoModal
+        isOpen={Boolean(selectedVideo)}
+        title={selectedVideo?.title || ''}
+        description={selectedVideo?.description || ''}
+        embedUrl={selectedVideo?.embedUrl || ''}
+        onClose={() => setSelectedVideo(null)}
+      />
     </section>
   );
 };
