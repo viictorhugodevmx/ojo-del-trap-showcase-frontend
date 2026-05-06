@@ -499,3 +499,69 @@ a {
   margin: 0 0 8px;
   font-size: 1.5rem;
 }
+
+.public-contact-wrap {
+  max-width: 920px;
+}
+
+.public-contact-form {
+  margin-top: 28px;
+  display: grid;
+  gap: 16px;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: rgba(255, 248, 238, 0.72);
+}
+
+.public-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+@media (max-width: 820px) {
+  .public-form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.logo-link {
+  color: inherit;
+}
+
+.public-home-wrap {
+  display: grid;
+  gap: 26px;
+}
+
+.public-hero-card {
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: rgba(255, 248, 238, 0.78);
+}
+
+.public-hero-copy {
+  max-width: 780px;
+}
+
+.public-hero-actions,
+.dashboard-links {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+.public-home-grid .public-card {
+  display: flex;
+}
+
+@media (max-width: 820px) {
+  .public-hero-actions,
+  .dashboard-links {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

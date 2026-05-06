@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { getAdminMeRequest } from '../../features/auth/auth.service';
 import {
   getAdminToken,
@@ -53,7 +53,7 @@ const AdminDashboardPage = () => {
   };
 
   return (
-    <section className="admin-page-wrap">
+    <section className="admin-page-wrap admin-manager-page">
       <div className="admin-page-head">
         <div>
           <p className="eyebrow">Admin Panel</p>
@@ -72,7 +72,7 @@ const AdminDashboardPage = () => {
           <p className="page-copy">{errorMessage}</p>
         </div>
       ) : (
-        <div className="admin-grid">
+        <div className="admin-manager-grid">
           <article className="admin-info-card">
             <h3>Sesión activa</h3>
             <p><strong>Nombre:</strong> {adminProfile?.name}</p>
@@ -82,11 +82,14 @@ const AdminDashboardPage = () => {
           </article>
 
           <article className="admin-info-card">
-            <h3>Siguiente paso</h3>
-            <p>
-              Desde aquí después montaremos los managers reales de videos, scene posts,
-              photos, products y contacts.
-            </p>
+            <h3>Managers disponibles</h3>
+            <div className="dashboard-links">
+              <Link className="secondary-btn" to="/admin/videos">Videos</Link>
+              <Link className="secondary-btn" to="/admin/scene-posts">Scene Posts</Link>
+              <Link className="secondary-btn" to="/admin/photos">Photos</Link>
+              <Link className="secondary-btn" to="/admin/products">Products</Link>
+              <Link className="secondary-btn" to="/admin/contacts">Contacts</Link>
+            </div>
           </article>
         </div>
       )}

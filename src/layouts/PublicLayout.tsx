@@ -5,7 +5,9 @@ const PublicLayout = () => {
     <div className="app-shell">
       <header className="site-header">
         <div className="container nav-bar">
-          <h1 className="logo">OJO DEL TRAP</h1>
+          <NavLink to="/" className="logo-link">
+            <h1 className="logo">OJO DEL TRAP</h1>
+          </NavLink>
 
           <nav className="nav-links">
             <NavLink to="/">Home</NavLink>
