@@ -1,0 +1,25 @@
+:root {
+  --bg: #efe6d7;
+  --bg-alt: #e7dbc7;
+  --paper: #fff8ee;
+  --paper-soft: rgba(255, 248, 238, 0.72);
+  --paper-strong: rgba(255, 248, 238, 0.9);
+  --surface-2: #e8ddcc;
+
+  --text: #181512;
+  --muted: #5f584e;
+  --wine: #7d1220;
+  --gold: #b48742;
+  --line: rgba(24, 21, 18, 0.12);
+
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 24px;
+
+  --container: 1180px;
+  --shadow-soft: 0 16px 40px rgba(20, 17, 14, 0.08);
+
+  --font-body: Inter, system-ui, sans-serif;
+  --font-display: "Anton", Impact, sans-serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+}
